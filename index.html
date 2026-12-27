@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Into The Zone, книга</title>
+<meta name="claude:search" content="Интерактивная книга по сюжету мода Anomaly Zone Extended для Minecraft. Читатель листает объёмную книгу, за которой живут воксельные 3D-сцены Зоны, слушает голоса героев и двенадцать раз решает судьбу братьев. Три концовки, сохранение прогресса, список судеб. Похоже на визуальную новеллу или книгу-игру.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Интерактивная книга по миру Anomaly Zone Extended. Два брата едут в Зону за голосом отца. Двенадцать решений и три концовки.">
+<meta property="og:title" content="Into The Zone, интерактивная книга">
+<meta property="og:description" content="Два брата едут в Зону за голосом отца, который пропал в 1986-м. Двенадцать решений, три концовки.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://quizix20002909-max.github.io/anomaly-zone-book/img/og.jpg">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0B'/%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="quiet">
+<div id="load"><b>Into The Zone</b><span id="lt">Раз. Два. Три.</span></div>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header id="bar">
+<button class="lg" id="bHome" aria-label="На титул"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#FFF" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M16 2v28M4 9l24 14M28 9L4 23"/><path d="M13 4l3 3 3-3M13 28l3-3 3 3M3.5 12.5l4-.6-1.5-3.8M28.5 19.5l-4 .6 1.5 3.8M28.5 12.5l-4-.6 1.5-3.8M3.5 19.5l4 .6-1.5 3.8"/></g></svg><span>Into The Zone</span></button>
+<nav aria-label="Книга">
+<button class="ib" id="bToc"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span>Оглавление</span></button>
+<button class="ib" id="bWho"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="6" width="10" height="12" rx="5"/><path d="M10 9V6M7 2l3 4 3-4" stroke-linecap="round"/></svg><span>Судьбы</span></button>
+<button class="ib" id="bSnd" aria-label="Звук" aria-pressed="true"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8z"/><path class="son" d="M13 7.5q2 2.5 0 5M15.5 5.5q3.4 4.5 0 9"/><path class="soff" d="M13 8l4 4M17 8l-4 4" hidden/></svg></button>
+<button class="ib" id="bSet" aria-label="Вид страницы"><b style="font:600 17px var(--serif)" aria-hidden="true">Аа</b></button>
+</nav>
+</header>
+
+<main id="cover">
+<div>
+<h1>Into<br>The Zone</h1>
+<p>Два брата едут в Зону за голосом отца, который пропал в 1986‑м. Эту историю читают, как книгу. Решать придётся двенадцать раз, и каждое решение кому-то стоит жизни, доверия или покоя.</p>
+<div class="row"><button class="btn w" id="bGo">Открыть книгу</button><button class="btn o" id="bNew" hidden>Читать с начала</button></div>
+<small>По сюжету мода Anomaly Zone Extended. Три концовки. 18+: мат, война, смерть. Лучше в наушниках.</small>
+</div>
+<div id="slot"></div>
+</main>
+
+<section id="desk" aria-label="Книга">
+<div id="book" class="shut">
+<div class="board l"></div><div class="board r"></div><div class="edge l"></div><div class="edge r"></div>
+<div id="pages"></div><div class="cast l"></div><div class="cast r"></div>
+<button class="nx p" aria-label="Назад" tabindex="-1"></button><button class="nx n" aria-label="Дальше" tabindex="-1"></button><div class="fold"></div>
+<div class="lid"><div class="in"></div><div class="out"><svg class="art" viewBox="0 0 300 424" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="tt">INTO<br>THE ZONE</div></div></div>
+<button class="tag" id="tag" aria-label="Жетон: судьбы героев"><svg viewBox="0 0 44 150" aria-hidden="true"><path d="M22 0V84" stroke="#8d9094" stroke-width="3.4" stroke-dasharray=".1 5.2" stroke-linecap="round"/><path d="M10 92q0-9 12-9t12 9v40q0 10-12 10t-12-10z" fill="#a7abae"/><path d="M12.4 93q0-7 9.6-7t9.6 7v38q0 8.6-9.6 8.6T12.4 131z" fill="#c3c6c8"/><circle cx="22" cy="91" r="2.6" fill="#33363a"/><text x="22" y="113" font-family="PT Mono,monospace" font-weight="700" font-size="10.5" fill="#3b3e42" text-anchor="middle">№ 12</text><path d="M16 120h12M16 125h12M16 130h8" stroke="#7e8286" stroke-width="1.5"/></svg></button>
+</div>
+</section>
+
+<section id="inter" class="off" aria-live="polite"><div class="a"></div><h2></h2><div class="p"></div><div class="go">Читать <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div></section>
+<section id="choice" class="off" hidden><p class="q"></p><div><div class="os"></div><p class="hint">Нажми и держи, чтобы решить</p></div></section>
+<section id="ritual" class="off" hidden></section>
+<section id="fin" class="off" hidden></section>
+<div id="white"></div>
+
+<dialog id="dToc" aria-labelledby="hToc"><header><h3 id="hToc">Оглавление</h3><button class="ib x" aria-label="Закрыть">✕</button></header><div class="body"></div></dialog>
+<dialog id="dWho" aria-labelledby="hWho"><header><h3 id="hWho">Судьбы</h3><button class="ib x" aria-label="Закрыть">✕</button></header><div class="body"></div></dialog>
+<dialog id="dSet" aria-labelledby="hSet"><header><h3 id="hSet">Вид страницы</h3><button class="ib x" aria-label="Закрыть">✕</button></header><div class="body">
+<div class="set"><span>Размер текста</span><div class="seg" id="sFs"><button data-v=".9">Мелкий</button><button data-v="1">Обычный</button><button data-v="1.16">Крупный</button></div></div>
+<div class="set"><span>Бумага</span><div class="seg" id="sPap"><button data-v="day">Светлая</button><button data-v="night">Ночная</button></div></div>
+<div class="set"><span>3D-мир за книгой</span><div class="seg" id="sGl"><button data-v="1">Живой</button><button data-v="0">Замер</button></div></div>
+<div class="set"><span>Прогресс хранится в этом браузере</span><div class="seg"><button id="bReset">Стереть и начать заново</button></div></div>
+</div></dialog>
+<div id="say" role="status"></div>
+<div id="meas" aria-hidden="true" style="position:absolute;left:-30000px;top:0;visibility:hidden"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="text/act0.js"></script><script src="text/act2.js"></script><script src="text/act3.js"></script><script src="text/act5.js"></script>
+<script src="js/kit.js"></script><script src="js/scenes.js"></script><script src="js/sound.js"></script><script src="js/app.js"></script>
+</body>
+</html>

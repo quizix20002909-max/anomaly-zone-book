@@ -54,8 +54,8 @@ function build() {
 /* ───── размеры и вёрстка ───── */
 const book = $('#book'), pages = $('#pages'), meas = $('#meas');
 function metrics() {
-  const W = innerWidth, H = innerHeight; dual = W >= 900 && W / H > 1.12; const top = W < 760 ? 56 : 62; let ph = Math.min(H - top - 34, 900), pw = ph * .705; const mw = dual ? (W - 90) / 2 : W - 22; if (pw > mw) { pw = mw; if (dual) ph = Math.min(ph, pw / .66); }
-  pw = Math.round(pw); ph = Math.round(ph); const fs = clamp(Math.min(ph / 41, pw / 26.5), 15, 20) * S.fs; R.style.setProperty('--pw', pw + 'px'); R.style.setProperty('--ph', ph + 'px'); R.style.setProperty('--fs', fs.toFixed(2) + 'px'); B.classList.toggle('solo', !dual);
+  const W = innerWidth, H = innerHeight; const low = H <= 520 && W > H && W >= 560; /* телефон боком */ dual = low || W >= 900 && W / H > 1.12; const top = low ? 46 : W < 760 ? 56 : 62; let ph = Math.min(H - top - (low ? 12 : 34), 900), pw = low ? Math.min((W - 44) / 2, ph * 1.45) : ph * .705; const mw = low ? pw : dual ? (W - 90) / 2 : W - 22; if (pw > mw) { pw = mw; if (dual) ph = Math.min(ph, pw / .66); }
+  pw = Math.round(pw); ph = Math.round(ph); const fs = clamp(Math.min(ph / 41, pw / 26.5), 15, 20) * S.fs; R.style.setProperty('--pw', pw + 'px'); R.style.setProperty('--ph', ph + 'px'); R.style.setProperty('--fs', fs.toFixed(2) + 'px'); B.classList.toggle('solo', !dual); B.classList.toggle('low', low);
 }
 const pageOf = el => Math.max(0, Math.floor((el.getBoundingClientRect().left - flow.getBoundingClientRect().left + 4) / (cw + 40)));
 let marks = [];

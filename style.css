@@ -184,3 +184,14 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
 #load{position:fixed;inset:0;z-index:40;background:#0a0a0b;display:grid;place-content:center;text-align:center;gap:14px;transition:opacity 1s;font:400 19px var(--serif)}#load b{font:800 clamp(26px,5vw,54px) var(--disp)}
 #say{position:fixed;left:50%;bottom:22px;z-index:25;transform:translate(-50%,20px);opacity:0;background:#fff;color:#0a0a0b;border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;transition:.4s;pointer-events:none;max-width:92vw;text-align:center}#say.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}#inter .ch{opacity:1;transform:none}}
+
+/* ── телефон боком: разворот из двух широких низких страниц ── */
+.low #book{margin-top:calc(var(--ph)*-.5 + 19px)}
+.low .flow .plate{aspect-ratio:auto;height:calc(var(--ph)*.42);object-fit:cover}
+.low .tag{top:-9px;width:26px;left:calc(var(--pw)*2 - 34px)}
+@media(max-height:520px) and (orientation:landscape){
+#cover{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr);padding:46px 24px 14px;gap:20px;align-items:center;overflow:auto}#slot{order:-1}
+#cover::before{background:linear-gradient(270deg,rgba(6,7,9,.92) 40%,rgba(6,7,9,.5) 70%,transparent)}
+#cover h1{font-size:34px}#cover p{margin-top:8px;font-size:15px;line-height:1.4}#cover .row{margin-top:12px}#cover small{margin-top:8px;font-size:13px}
+#choice{padding:50px 24px 12px}#choice .q{font-size:20px}#choice .os{flex-direction:row;margin-top:12px}.op{flex:1 1 0;min-height:96px;padding:14px 16px;gap:4px}.op b{font-size:19px}#choice .hint{margin-top:8px}
+}
